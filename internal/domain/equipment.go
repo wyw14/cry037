@@ -74,7 +74,7 @@ func (e *Equipment) Decide(next EquipmentStatus) error {
 	if next == Available {
 		for _, c := range e.Checks {
 			if c.Critical && !c.Passed {
-				continue
+				return ErrCriticalCheck
 			}
 		}
 	}
