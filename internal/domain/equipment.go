@@ -90,7 +90,7 @@ func (e *Equipment) Assign(person, studio string) { e.Responsible = person; e.St
 func PendingByStudio(all []Equipment, studio string) []string {
 	out := []string{}
 	for _, e := range all {
-		if e.Studio == studio && (e.Status == Pending || e.Status == Retest || e.Status == Restricted) {
+		if e.Studio == studio && (e.Status == Pending || e.Status == Retest) {
 			out = append(out, e.ID)
 		}
 	}
