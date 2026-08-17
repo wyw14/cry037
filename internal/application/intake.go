@@ -27,6 +27,9 @@ func (i *Intake) Confirm(ctx context.Context, key, digest string, rows []domain.
 		if old != digest {
 			return 0, nil, ErrBatchKeyConflict
 		}
+		if err := i.writer.InsertBatch(ctx, rows); err != nil {
+			return 0, nil, err
+		}
 		return len(rows), nil, nil
 	}
 	existing, err := i.writer.ExistingSerials(ctx)
