@@ -33,3 +33,13 @@ func TestConfirmDoesNotPartiallyWriteInvalidRows(t *testing.T) {
 		t.Fatalf("n=%d issues=%v count=%d err=%v", n, issues, repo.Count(), err)
 	}
 }
+
+func TestAvailableRejectsSingleFailedCriticalCheckRegression(t *testing.T) {
+	equipment := domain.Equipment{Status: domain.Pending, Checks: []domain.Check{{Name: "power", Critical: true, Passed: true}, {Name: "ground", Critical: true, Passed: false}}}
+	if err := equipment.Decide(domain.Available); !errors.Is(err, domain.ErrCriticalCheck) {
+		t.Fatalf("available accepted failed critical check: %v", err)
+	}
+	if equipment.Status != domain.Pending {
+		t.Fatalf("state mutated to %s", equipment.Status)
+	}
+}
