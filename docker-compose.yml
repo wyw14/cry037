@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment: {POSTGRES_DB: studio_acceptance, POSTGRES_PASSWORD: postgres}
+  acceptance-api:
+    build: .
+    environment: {STUDIO_DATABASE_URL: "postgres://postgres:postgres@postgres:5432/studio_acceptance?sslmode=disable"}
+    ports: ["8081:8080"]
+    depends_on: [postgres]

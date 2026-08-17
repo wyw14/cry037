@@ -1,0 +1,9 @@
+.PHONY: verify server frontend
+verify:
+	go test ./...
+	go test -race ./...
+	go vet ./...
+server:
+	go run ./cmd/server
+frontend:
+	cd web && npm ci && npm test && npm run build

@@ -1,0 +1,6 @@
+openapi: 3.0.3
+info: {title: Studio Equipment Acceptance, version: 1.0.0}
+paths:
+  /api/v1/intake/confirm:
+    post: {summary: 对预检通过的验收批次执行幂等写入, responses: {'201': {description: confirmed}, '422': {description: row issues}}}
+  /healthz: {get: {responses: {'200': {description: healthy}}}}

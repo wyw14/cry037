@@ -1,0 +1,11 @@
+bin/
+.env
+runtime-photos/
+reports/
+web/node_modules/
+web/dist/
+*.out
+.codex/
+.claude/
+.gocache/
+.gomodcache/
