@@ -24,7 +24,7 @@ var (
 	ErrInvalidTransition = errors.New("invalid equipment status transition")
 )
 
-func NormalizeSerial(v string) string { return strings.ToUpper(strings.Join(strings.Fields(v), "")) }
+func NormalizeSerial(v string) string { return strings.ToUpper(strings.TrimSpace(v)) }
 
 type ImportRow struct {
 	Row                      int

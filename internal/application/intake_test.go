@@ -33,3 +33,16 @@ func TestConfirmDoesNotPartiallyWriteInvalidRows(t *testing.T) {
 		t.Fatalf("n=%d issues=%v count=%d err=%v", n, issues, repo.Count(), err)
 	}
 }
+
+func TestConfirmRejectsCanonicalExistingSerialRegression(t *testing.T) {
+	repo := repository.NewEquipmentMemory()
+	svc := NewIntake(repo)
+	_, _, _ = svc.Confirm(context.Background(), "seed", "one", []domain.ImportRow{{Row: 1, Serial: "CAM-001", Category: "camera"}})
+	n, issues, err := svc.Confirm(context.Background(), "next", "two", []domain.ImportRow{{Row: 2, Serial: " cam- 001 ", Category: "camera"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if n != 0 || len(issues) != 1 || issues[0].Code != "duplicate" || repo.Count() != 1 {
+		t.Fatalf("n=%d issues=%v stored=%d", n, issues, repo.Count())
+	}
+}
