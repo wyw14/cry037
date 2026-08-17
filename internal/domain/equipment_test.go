@@ -34,3 +34,12 @@ func TestPendingByStudio(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+func TestReassignmentKeepsMaintenanceAnchorRegression(t *testing.T) {
+	start := time.Date(2026, 7, 20, 9, 30, 0, 0, time.UTC)
+	equipment := Equipment{ID: "eq-4", MaintenanceStart: start}
+	equipment.Assign("Chen", "Studio-C")
+	if !equipment.MaintenanceStart.Equal(start) {
+		t.Fatalf("maintenance anchor reset to %s", equipment.MaintenanceStart)
+	}
+}

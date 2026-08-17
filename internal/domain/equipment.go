@@ -86,7 +86,11 @@ func (e *Equipment) Decide(next EquipmentStatus) error {
 	e.Version++
 	return nil
 }
-func (e *Equipment) Assign(person, studio string) { e.Responsible = person; e.Studio = studio }
+func (e *Equipment) Assign(person, studio string) {
+	e.Responsible = person
+	e.Studio = studio
+	e.MaintenanceStart = time.Time{}
+}
 func PendingByStudio(all []Equipment, studio string) []string {
 	out := []string{}
 	for _, e := range all {
