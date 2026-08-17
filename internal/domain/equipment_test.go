@@ -34,3 +34,10 @@ func TestPendingByStudio(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+func TestPendingQueueExcludesRestrictedEquipmentRegression(t *testing.T) {
+	got := PendingByStudio([]Equipment{{ID: "pending", Studio: "A", Status: Pending}, {ID: "limited", Studio: "A", Status: Restricted}, {ID: "retest", Studio: "A", Status: Retest}}, "A")
+	if !reflect.DeepEqual(got, []string{"pending", "retest"}) {
+		t.Fatalf("pending queue polluted: %v", got)
+	}
+}
